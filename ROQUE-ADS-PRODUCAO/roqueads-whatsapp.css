@@ -1,0 +1,159 @@
+/* Roque Ads: botão flutuante de WhatsApp (sem JavaScript). */
+.roque-whatsapp {
+  --roque-wa-size: 56px;
+  --roque-wa-gap: 24px;
+
+  position: fixed;
+  right: calc(var(--roque-wa-gap) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--roque-wa-gap) + env(safe-area-inset-bottom, 0px));
+  z-index: 99;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  box-sizing: border-box;
+  height: var(--roque-wa-size);
+  min-width: var(--roque-wa-size);
+  max-width: var(--roque-wa-size);
+  padding: 0;
+  overflow: hidden;
+
+  border-radius: 999px;
+  background-color: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .28), 0 2px 6px rgba(0, 0, 0, .18);
+
+  font-family: Inter, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+
+  -webkit-tap-highlight-color: transparent;
+  transition: max-width 280ms ease, background-color 280ms ease, box-shadow 280ms ease;
+}
+
+.roque-whatsapp__label {
+  padding-left: 22px;
+  padding-right: 4px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.roque-whatsapp__icon {
+  display: flex;
+  flex: 0 0 var(--roque-wa-size);
+  align-items: center;
+  justify-content: center;
+  width: var(--roque-wa-size);
+  height: var(--roque-wa-size);
+}
+
+.roque-whatsapp__icon svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+  fill: #fff;
+}
+
+.roque-whatsapp:focus {
+  outline: none;
+}
+
+.roque-whatsapp:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #128c4a, 0 6px 18px rgba(0, 0, 0, .28);
+}
+
+.roque-whatsapp:hover,
+.roque-whatsapp:focus-visible {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Expansão somente em dispositivos com mouse; no toque o botão permanece circular. */
+@media (hover: hover) and (pointer: fine) {
+  .roque-whatsapp:hover,
+  .roque-whatsapp:focus-visible {
+    max-width: 270px;
+    background-color: #20bd5a;
+  }
+
+  .roque-whatsapp:hover .roque-whatsapp__label,
+  .roque-whatsapp:focus-visible .roque-whatsapp__label {
+    opacity: 1;
+    transition-delay: 60ms;
+  }
+}
+
+/* Teclado em telas de toque: mantém o foco visível sem expandir. */
+@media not all and (hover: hover) {
+  .roque-whatsapp__label {
+    display: none;
+  }
+}
+
+/* Vibração de atenção: 1ª aos 3 s, depois a cada 6 s; cada vibração dura ~540 ms (9% de 6 s). */
+@keyframes roque-wa-shake {
+  0%, 9%, 100% { transform: translate3d(0, 0, 0); }
+  1.5% { transform: translate3d(-3px, 0, 0); }
+  3%   { transform: translate3d(3px, 0, 0); }
+  4.5% { transform: translate3d(-2px, 0, 0); }
+  6%   { transform: translate3d(2px, 0, 0); }
+  7.5% { transform: translate3d(-1px, 0, 0); }
+}
+
+.roque-whatsapp {
+  animation: roque-wa-shake 6s ease-in-out 3s infinite;
+}
+
+/* Suspende durante hover, foco ou toque; volta exatamente à posição original. */
+.roque-whatsapp:hover,
+.roque-whatsapp:focus,
+.roque-whatsapp:active {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roque-whatsapp,
+  .roque-whatsapp__label {
+    transition: none;
+  }
+
+  .roque-whatsapp {
+    animation: none;
+  }
+}
+
+/* Oculta o botão na impressão e enquanto o formulário em tela cheia da Home está aberto. */
+@media print {
+  .roque-whatsapp {
+    display: none;
+  }
+}
+
+html.sd-form-open .roque-whatsapp {
+  display: none;
+}
+
+/* Recolhe o botão enquanto o menu móvel está aberto. */
+body:has(.w-nav-button.w--open) .roque-whatsapp {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* No toque, recolhe o botão enquanto um campo está em edição para não cobrir formulários. */
+@media (hover: none), (max-width: 767px) {
+  body:has(input:focus, textarea:focus, select:focus) .roque-whatsapp {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}

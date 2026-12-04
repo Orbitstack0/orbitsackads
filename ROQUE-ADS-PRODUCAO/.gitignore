@@ -1,0 +1,48 @@
+# Backups e versões de trabalho
+.backup-*/
+*.bak
+
+# Scripts, resultados e artefatos de auditoria/diagnóstico
+_forms_audit*.ps1
+_forms_audit*.json
+_forms_enter_test.ps1
+audit-*.html
+audit-*.txt
+audit-*.js
+debug.log
+*.log
+
+# Perfis de navegador e dados de automação (nunca devem ser versionados)
+audit-chrome-profile*/
+audit-edge-profile*/
+._cdp_*/
+*chrome-profile*/
+**/Default/Cookies
+**/Default/Login Data
+**/Default/Login Data For Account
+**/Default/History
+**/Default/Web Data
+**/Default/Account Web Data
+
+# Configurações privadas de editor/agente
+.vscode/
+.claude/
+.idea/
+
+# Downloads duplicados e artefatos de exportação do navegador
+*.download
+*.baixados
+
+# Vídeos originais não utilizados em produção (mantemos apenas os .mp4 referenciados)
+*.mov
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Variáveis de ambiente / segredos (preventivo — nenhum deve existir neste projeto estático)
+.env
+.env.*
+*.pem
+*.key

@@ -1,0 +1,11 @@
+.service-page{overflow-x:clip}.service-page .package-hero .left-right-wrapper{width:100%;max-width:1120px;margin-inline:auto}.service-page .package-hero .left-side{min-width:0;flex:1 1 656px}.service-page .package-hero .right-side{flex:0 0 400px;width:400px;max-width:400px}.service-page .package-hero .form-hero{box-sizing:border-box}.service-page .package-hero .heading-form{font-size:clamp(16px, 1.6vw, 22px);line-height:1.2}@media(max-width:991px){.service-page .package-hero .left-right-wrapper{max-width:none}.service-page .package-hero .left-side,.service-page .package-hero .right-side{flex:initial;max-width:none;width:100%}.service-page .package-hero .heading-form{white-space:normal}}@media(max-width:479px){.service-page .package-hero .left-right-wrapper,.service-page .package-hero .left-side,.service-page .package-hero .right-side{width:100%;min-width:0}}
+/* Alinha a base da imagem e do formulÃ¡rio sem alterar a escala das fotos. */
+@media (min-width: 992px) {
+  .package-page.service-page .package-hero { align-items: flex-end; padding-bottom: 60px; }
+  .package-page.service-page .package-hero .left-right-wrapper { align-items: flex-end; }
+  .package-page.service-page .package-hero .form-hero.w-form { margin-bottom: 0; }
+}
+
+/* Polimento local das páginas de Serviços: descrição e aviso. */
+.site-wrapper:has(> .service-page) .footer.edit-footer .paragraph-footer-brand { max-width: min(900px, 100%); }
+.service-page .roque-privacy-note { opacity: .9; }
