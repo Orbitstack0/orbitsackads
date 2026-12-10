@@ -1,0 +1,450 @@
+/* Roque Ads: refinamento do menu lateral (somente abaixo de 992px; o menu desktop não é afetado). */
+.rq-menu-social,
+.rq-menu-logo,
+.rq-menu-backdrop {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  /* ---------- Ícone de abertura (três linhas) ---------- */
+  .navbar-main .hamburger-menu.w-nav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .navbar-main .hamburger-menu .bars {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .navbar-main .hamburger-menu .bar-wrapper {
+    display: block;
+    overflow: visible;
+  }
+
+  .navbar-main .hamburger-menu .hamburger-line {
+    display: block;
+    width: 22px !important;
+    height: 2px !important;
+    border-radius: 2px;
+    background-color: #fff;
+    transform: none !important;
+  }
+
+  .navbar-main .hamburger-menu ._5px-hover-style {
+    display: none !important;
+  }
+
+  .navbar-main .hamburger-menu:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* ---------- Painel: altura da tela com rolagem interna ---------- */
+  .w-nav-menu[data-nav-menu-open] {
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    translate: var(--rq-drag, 0px) 0;
+  }
+
+  .w-nav-menu[data-nav-menu-open] .nav-menu-left-sidebar {
+    padding-bottom: 40px;
+  }
+
+  .w-nav-menu.rq-swipe-out {
+    transition: translate 200ms ease-out;
+    translate: -100% 0 !important;
+  }
+
+  .w-nav-menu.rq-snap {
+    transition: translate 200ms ease-out;
+  }
+
+  /* ---------- Logo no topo do painel ----------
+     O WebP tem margens transparentes ao redor do desenho (medidas: imagem 600x194px,
+     conteúdo visível entre x 32–559 e y 63–136). A caixa abaixo recorta exatamente essa
+     área visível e a escala, para que a largura e a posição correspondam ao desenho real,
+     não ao retângulo do arquivo. A proporção original é preservada (mesma escala nos dois eixos). */
+  .w-nav-menu .rq-menu-logo {
+    position: absolute;
+    top: 24px;
+    left: 42px;
+    z-index: 3;
+    display: block;
+    width: 144px;
+    height: 20px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 250ms ease, transform 250ms ease;
+    pointer-events: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.rq-menu-open .w-nav-menu .rq-menu-logo {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    transition-delay: 70ms;
+  }
+
+  .w-nav-menu .rq-menu-logo img {
+    display: block;
+    position: absolute;
+    top: -17px;
+    left: -9px;
+    width: 164px;
+    height: 53px;
+    max-width: none;
+  }
+
+  .w-nav-menu .rq-menu-logo:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* ---------- Botão X ---------- */
+  .w-nav-menu .close-navbar-icon.w-nav-button {
+    inset: 12px 12px auto auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    z-index: 3;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .w-nav-menu .close-icon-rotate-white {
+    position: relative;
+    top: 0 !important;
+    width: 20px;
+    height: 20px;
+    padding: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+  }
+
+  .w-nav-menu .close-icon-rotate-white::before,
+  .w-nav-menu .close-icon-rotate-white::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #fff;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .w-nav-menu .close-icon-rotate-white::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .w-nav-menu .close-navbar-icon:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+    border-radius: 8px;
+  }
+
+  /* ---------- Submenus (Serviços / Pacotes) ---------- */
+  .w-nav-menu .w-dropdown {
+    width: 100%;
+  }
+
+  .w-nav-menu .w-dropdown-toggle {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Estado visual estável (o efeito de hover do desktop não se aplica ao toque). */
+  .w-nav-menu .w-dropdown-toggle .absolute-hover-bottom {
+    display: none !important;
+  }
+
+  .w-nav-menu .w-dropdown-toggle .default-text {
+    transform: none !important;
+  }
+
+  .w-nav-menu .w-dropdown-toggle .default-text.black-heading {
+    display: none !important;
+  }
+
+  .w-nav-menu .w-dropdown-toggle .default-text {
+    transition: color 200ms ease;
+  }
+
+  .w-nav-menu .rq-open > .w-dropdown-toggle .default-text {
+    color: var(--primary, #1eb3f6);
+  }
+
+  /* Setas sempre visíveis: para baixo fechado, para cima aberto. */
+  .w-nav-menu .w-dropdown-toggle .nav-dropdown-icon {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: inherit;
+    transform: none !important;
+    transition: transform 280ms ease;
+  }
+
+  .w-nav-menu .rq-open > .w-dropdown-toggle .nav-dropdown-icon {
+    transform: rotate(180deg) !important;
+    color: var(--primary, #1eb3f6);
+  }
+
+  .w-nav-menu .w-dropdown-list {
+    display: block !important;
+    position: static !important;
+    /* Não contribui para a largura do painel: ocupa apenas a largura disponível. */
+    width: 0 !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    max-height: 0;
+    overflow: hidden !important;
+    /* Sem fade aqui: a linha azul (border-left) não pode ficar numa camada com opacidade
+       fracionária, senão pisca durante a expansão. O fade fica só nos textos abaixo. */
+    opacity: 1 !important;
+    visibility: hidden;
+    transition: max-height 340ms cubic-bezier(.4, 0, .2, 1), visibility 0s linear 340ms;
+  }
+
+  .w-nav-menu .rq-open > .w-dropdown-list {
+    visibility: visible;
+    transition: max-height 340ms cubic-bezier(.4, 0, .2, 1), visibility 0s;
+  }
+
+  .w-nav-menu .w-dropdown-list .nav-dropdown-padding > * {
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .w-nav-menu .rq-open > .w-dropdown-list .nav-dropdown-padding > * {
+    opacity: 1;
+    transition: opacity 260ms ease 60ms;
+  }
+
+  /* Opções integradas ao fundo preto: sem cartão, borda ou cantos. */
+  .w-nav-menu .w-dropdown-list .nav-dropdown-contents-body {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    height: auto !important;
+    opacity: 1 !important;
+    margin: 10px 0 2px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .w-nav-menu .w-dropdown-list .nav-dropdown-contents-body * {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  /* Linha vertical azul e recuo para hierarquia. */
+  .w-nav-menu .w-dropdown-list .nav-dropdown-padding {
+    margin: 0 0 0 2px !important;
+    padding: 2px 0 2px 16px !important;
+    border-left: 1px solid var(--primary, #1eb3f6);
+    background: transparent !important;
+  }
+
+  /* Título duplicado dentro do submenu. */
+  .w-nav-menu .w-dropdown-list .mb-25px {
+    display: none !important;
+  }
+
+  .w-nav-menu .w-dropdown-list .nav-dropdown-links-block,
+  .w-nav-menu .w-dropdown-list .submenu-links-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0 !important;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .w-nav-menu .w-dropdown-list .submenu-block {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  .w-nav-menu .w-dropdown-list .submenu-link {
+    margin: 0 !important;
+    padding: 8px 0 !important;
+    background: transparent !important;
+    /* O desktop desloca o texto -20px para o efeito de hover; no toque fica fixo. */
+    transform: none !important;
+    white-space: normal;
+  }
+
+  .w-nav-menu .w-dropdown-list .hover-divider {
+    display: none !important;
+  }
+
+  .w-nav-menu .w-dropdown-list .text-block-2,
+  .w-nav-menu .w-dropdown-list .text-block-2 strong {
+    color: #c9ccd3;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+    white-space: normal;
+    transition: color 200ms ease;
+  }
+
+  .w-nav-menu .w-dropdown-list .submenu-block:hover .text-block-2,
+  .w-nav-menu .w-dropdown-list .submenu-block:focus-visible .text-block-2,
+  .w-nav-menu .w-dropdown-list .submenu-block.w--current .text-block-2 {
+    color: #fff;
+  }
+
+  /* Com o painel aberto, o ícone de abertura fica oculto (o X assume). */
+  html.rq-menu-open .navbar-main .hamburger-menu {
+    visibility: hidden;
+  }
+
+  /* ---------- Redes sociais ---------- */
+  .w-nav-menu .rq-menu-social {
+    display: flex;
+    align-self: stretch;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .w-nav-menu .rq-menu-social a {
+    transform: none !important;
+  }
+
+  /* ---------- Área externa e bloqueio de rolagem ---------- */
+  .rq-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(0, 0, 0, .45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 250ms ease, visibility 0s linear 250ms;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.rq-menu-open .rq-menu-backdrop {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 250ms ease, visibility 0s;
+  }
+
+  html.rq-menu-open,
+  html.rq-menu-open body {
+    overflow: hidden !important;
+  }
+}
+
+@media (max-width: 991px) and (prefers-reduced-motion: reduce) {
+  .w-nav-menu .w-dropdown-list,
+  .w-nav-menu .nav-dropdown-icon,
+  .w-nav-menu.rq-swipe-out,
+  .w-nav-menu.rq-snap,
+  .w-nav-menu .rq-menu-logo,
+  .rq-menu-backdrop {
+    transition: none !important;
+  }
+}
+
+/* ================= Cabeçalho inteligente (mobile e tablet) =================
+   Esconde ao rolar para baixo e reaparece ao rolar para cima (translate, sem
+   mexer no transform do Webflow). Fundo escuro fora do topo da página. */
+@media (max-width: 991px) {
+  .navbar-rounded.w-nav {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    translate: 0 0;
+    transition: translate 280ms ease;
+    will-change: translate;
+  }
+
+  html.rq-head-hidden .navbar-rounded.w-nav {
+    translate: 0 calc(-100% - 12px - env(safe-area-inset-top, 0px));
+  }
+
+  /* Menu lateral aberto: cabeçalho sempre estável e visível. */
+  html.rq-menu-open .navbar-rounded.w-nav {
+    translate: 0 0;
+  }
+
+  .navbar-rounded .navbar-main {
+    background-color: rgba(4, 7, 15, 0) !important;
+    border-color: transparent !important;
+    box-shadow: none;
+    transition: background-color 280ms ease, box-shadow 280ms ease;
+  }
+
+  html.rq-head-solid .navbar-rounded .navbar-main {
+    background-color: rgba(4, 7, 15, .96) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  }
+}
+
+@media (max-width: 991px) and (prefers-reduced-motion: reduce) {
+  .navbar-rounded.w-nav,
+  .navbar-rounded .navbar-main {
+    transition: none !important;
+  }
+}
+/* Menu desktop: indicador de foco para navegação por teclado em "Serviços" e "Pacotes". */
+@media (min-width: 992px) {
+  .navbar-rounded .nav-link-wrapper.w-dropdown-toggle:focus-visible {
+    outline: 2px solid var(--primary, #1eb3f6);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* Tablet 992–1199: mantém o menu desktop legível sem cortar telefone ou CTA. */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar-rounded .navbar-main { column-gap: 8px; padding: 10px 14px; }
+  .navbar-rounded .navbar-main .site-logo { width: 160px; max-width: 160px; height: auto; }
+  .navbar-rounded .nav-menu-wrapper { column-gap: 8px; min-width: 0; }
+  .navbar-rounded .nav-menu-left-sidebar { column-gap: 12px; padding: 8px 4px; }
+  .navbar-rounded .nav-link-wrapper .default-text { font-size: 14px; white-space: nowrap; }
+  .navbar-rounded .cta-session-wrapper.hide-mobille-nav { display: flex; gap: 8px; flex: 0 0 auto; }
+  .navbar-rounded .cta-session-wrapper .cta-session-button-number,
+  .navbar-rounded .cta-session-wrapper .cta-session-button { width: auto; min-width: 0; padding: 10px 12px; }
+  .navbar-rounded .cta-session-wrapper .cta-button-text { font-size: 13px; white-space: nowrap; }
+}

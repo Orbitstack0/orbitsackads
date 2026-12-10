@@ -1,0 +1,277 @@
+/* Ajustes isolados da página piloto de Serviços Google Ads (.service-google-pilot).
+   Estruturado para futura replicação nas demais páginas de Serviços, sem afetar Pacotes, Home, Sobre ou Contato. */
+
+html:has(.service-google-pilot) { scroll-behavior: smooth; }
+
+.service-google-pilot .navbar-main .site-logo,
+.service-google-pilot .package-page .package-hero .hero-img,
+.service-google-pilot .package-page .content-package,
+.service-google-pilot .package-page .tf-img { height: auto; }
+
+.service-google-pilot .package-page #diagnostico { display: block; scroll-margin-top: 96px; }
+
+/* Hero desktop + estrutura flexível do título e ícone */
+.service-google-pilot .package-hero {
+  box-sizing: border-box;
+  padding-top: 130px;
+  min-height: calc(120vh + 130px);
+  height: auto;
+}
+.service-google-pilot .package-hero .heading-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  column-gap: 16px;
+  row-gap: 12px;
+  max-width: 100%;
+}
+.service-google-pilot .package-hero .header-text-wrapper { min-width: 0; }
+.service-google-pilot .package-hero h1.heading.hero-heading {
+  height: auto !important;
+  min-height: 0;
+  line-height: 1.05;
+  margin: 0;
+}
+.service-google-pilot .package-hero .hero-img { flex-shrink: 0; }
+
+/* Formulário de diagnóstico com acabamento escuro em todas as resoluções */
+.service-google-pilot .package-hero .form-hero {
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+}
+.service-google-pilot .package-hero .label-field {
+  color: #fff;
+  margin-bottom: 4px;
+}
+.service-google-pilot .package-hero .field-form-input,
+.service-google-pilot .package-hero .field-form-message {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  padding: 12px 16px;
+  margin-bottom: 6px;
+}
+.service-google-pilot .package-hero .field-form-message { min-height: 92px; }
+.service-google-pilot .package-hero .field-form-input::placeholder,
+.service-google-pilot .package-hero .field-form-message::placeholder {
+  color: rgba(255, 255, 255, 0.68);
+}
+.service-google-pilot .package-hero .field-form-input:focus,
+.service-google-pilot .package-hero .field-form-message:focus {
+  border-color: var(--primary);
+  outline: 2px solid rgba(30, 179, 246, 0.35);
+  outline-offset: 1px;
+}
+.service-google-pilot .package-hero .h-captcha { max-width: 100%; overflow: hidden; }
+.service-google-pilot:has(.package-hero form:focus-within) .roque-whatsapp {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* Notas discretas das imagens demonstrativas */
+.service-google-pilot .package-page .service-illustration-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #555;
+  margin: 8px 0 0;
+}
+.service-google-pilot .package-page .package-hero .service-illustration-note {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* Carrossel de empresas (padrão oficial da Home) */
+.service-google-pilot .carousel-wrapper { width: 100%; overflow: hidden; }
+.service-google-pilot .carousel-item {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 9rem;
+  width: max-content;
+  animation: sd-logo-carousel 22s linear infinite;
+  will-change: transform;
+}
+.service-google-pilot .social-proof-secion.is-offscreen .carousel-item {
+  animation-play-state: paused !important;
+}
+.service-google-pilot .carousel-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 160px;
+  height: auto;
+}
+.service-google-pilot .carousel-logo[src*="jogador-de-elite"] { max-width: 208px; }
+.service-google-pilot .carousel-logo[src*="ello-security"] { max-width: 91px; }
+
+@keyframes sd-logo-carousel {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Seção azul "ESTRATÉGIA QUE FAZ SENTIDO" (h2 com visual h1-style-custom) */
+.service-google-pilot :where(h2).h1-style-custom {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  line-height: 1.2em;
+}
+.service-google-pilot .social-proof-secion .sd-red-underline { bottom: calc(-7% - 28px); }
+
+/* Três diferenciais do serviço */
+.service-google-pilot .tf-img-wrapper .tf-img {
+  display: block;
+  margin-inline: auto;
+}
+.service-google-pilot h3._30px-text-black { margin: 0; }
+
+/* Seção institucional e rodapé (padrão aprovado) */
+.service-google-pilot .footer.edit-footer .lower-part-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.service-google-pilot .footer.edit-footer .brand-logo-footer {
+  width: 220px;
+  max-width: 220px;
+  height: auto;
+}
+.service-google-pilot .footer.edit-footer .paragraph-footer-brand {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 900px;
+}
+.service-google-pilot .footer.edit-footer .social-wrapper { justify-content: center; }
+.service-google-pilot .footer .footer-block .site-logo {
+  width: 200px;
+  height: auto;
+  display: block;
+  object-position: left center;
+}
+
+@media (max-width: 1199px) {
+  .service-google-pilot .package-hero {
+    height: auto;
+    min-height: 0;
+    padding-top: 100px;
+    padding-bottom: 48px;
+  }
+  .service-google-pilot .package-hero .heading-wrapper {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .service-google-pilot .package-hero .form-hero { max-width: 100%; }
+  .service-google-pilot .package-hero .form-hero.w-form {
+    padding-top: 18px;
+    padding-bottom: 22px;
+  }
+  .service-google-pilot .package-hero form[data-roque-form] .heading-form {
+    margin-top: 6px;
+    margin-bottom: 8px;
+  }
+  .service-google-pilot .footer.edit-footer + .footer { margin-top: 42px; }
+}
+
+@media (max-width: 767px) {
+  .service-google-pilot .carousel-item {
+    gap: 6.75rem;
+    animation-duration: 16s;
+  }
+  .service-google-pilot .carousel-logo { max-width: 120px; }
+  .service-google-pilot .carousel-logo[src*="jogador-de-elite"] { max-width: 156px; }
+  .service-google-pilot .carousel-logo[src*="ello-security"] { max-width: 68px; }
+
+  .service-google-pilot .social-proof-secion .social-proof-wrapper > .h1-style-custom {
+    font-size: clamp(2.15rem, 10.2vw, 3.85rem);
+    line-height: 1.15;
+    margin-top: 16px;
+    margin-bottom: 22px;
+  }
+  .service-google-pilot .social-proof-secion .sd-red-underline { bottom: calc(-5% - 18px); }
+}
+
+@media (max-width: 699px) {
+  .service-google-pilot .package-hero {
+    padding-top: 84px;
+    padding-bottom: 40px;
+  }
+  .service-google-pilot .package-hero .heading-wrapper {
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 10px;
+  }
+  .service-google-pilot .package-hero h1.heading.hero-heading {
+    font-size: clamp(34px, 9.2vw, 52px);
+  }
+  .service-google-pilot .package-hero .hero-img {
+    width: clamp(44px, 12vw, 64px);
+    max-width: 64px;
+  }
+  .service-google-pilot .package-hero .form-hero { margin-bottom: 0; }
+
+  .service-google-pilot .gads-info-section,
+  .service-google-pilot .info-section-2,
+  .service-google-pilot .tailored-features {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .service-google-pilot .tailored-features ._3-column-grid {
+    gap: 32px;
+  }
+  .service-google-pilot .tailored-features .tf-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .service-google-pilot .tailored-features .tf-img-wrapper .tf-img {
+    width: 140px;
+    max-width: 140px;
+  }
+  .service-google-pilot .footer.edit-footer .brand-logo-footer {
+    width: 180px;
+    max-width: 48vw;
+  }
+  .service-google-pilot .footer .footer-block .site-logo { width: 180px; }
+}
+
+@media (max-width: 479px) {
+  .service-google-pilot .social-proof-secion .sd-red-underline { bottom: calc(-3% - 12px); }
+}
+
+@media (max-width: 374px) {
+  .service-google-pilot .package-hero .h-captcha { height: 66px; }
+  .service-google-pilot .package-hero .h-captcha iframe {
+    transform: scale(0.84);
+    transform-origin: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.service-google-pilot) { scroll-behavior: auto; }
+  .service-google-pilot .carousel-item { animation: none; }
+}
+
+/* Acabamento responsivo da página piloto: apenas espaçamentos externos. */
+@media (max-width: 1199px) {
+  .service-google-pilot .package-hero .left-right-wrapper { row-gap: 40px; }
+  .service-google-pilot .social-proof-secion { padding-block: 2.8vw; }
+  .service-google-pilot .social-proof-secion .carousel-wrapper { row-gap: 24px; }
+  .service-google-pilot .social-proof-secion .carousel-text-style { margin-top: 15px; margin-bottom: 8px; }
+  .service-google-pilot .social-proof-secion .social-proof-wrapper { margin-top: 45px; }
+  .service-google-pilot .footer.edit-footer + .footer { margin-top: 34px; }
+}
+@media (max-width: 699px) {
+  .service-google-pilot .tailored-features { padding-bottom: 30px; }
+  .service-google-pilot .tailored-features + .info-section-2 { padding-top: 30px; }
+}
+
+@media (min-width: 1200px) {
+  .service-google-pilot .package-hero .rating-wrapper { width: max-content; min-width: 282px; }
+  .service-google-pilot .package-hero .rating-wrapper .text-block { white-space: nowrap; }
+  .service-google-pilot .package-hero .rating-wrapper ._5-star-img { flex-shrink: 0; }
+}

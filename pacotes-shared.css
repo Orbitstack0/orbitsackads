@@ -1,0 +1,78 @@
+/* Ajustes compartilhados exclusivos das 5 páginas de Pacotes (Meta Ads, Sites, SEO, Estrutura Digital, Automação).
+   Não afeta pacotes-google-ads.html (.package-google-pilot) nem demais áreas do site. */
+.package-shared .navbar-main .site-logo,
+.package-shared .package-page .package-hero .hero-img { height: auto; }
+.package-shared .package-page .package-hero h1.heading.hero-heading { height: auto !important; min-height: 0; line-height: 1.05; }
+.package-shared .package-page .pricing-section .package-pilot-indicator { display: none; }
+.package-shared .package-page .package-illustration-note { font-size: 12px; line-height: 1.45; color: #555; margin: 8px 0 0; }
+.package-shared .package-page .pricing-list:focus-visible,
+.package-shared .package-page .package-pilot-viewport:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.package-shared .package-page .pricing-list h3.heading { color: var(--primary); justify-content: flex-start; align-items: flex-start; font-size: 38px; line-height: 44px; display: flex; margin: 0; }
+.package-shared .package-page .pricing-list .list-icon { width: 20px; height: 20px; flex: 0 0 20px; }
+.package-shared .package-page .gads-info-section.package-pilot-text-only .left-right-wrapper { justify-content: center; }
+.package-shared .package-page .gads-info-section.package-pilot-text-only .left-side { width: min(100%, 820px); max-width: 820px; }
+.package-shared .package-page .gads-info-section.package-pilot-text-only ._20px-text-black { max-width: 820px; }
+.package-shared .package-page .pricing-section .pricing-wrapper:has(> .pricing-list:only-child) { justify-content: center; }
+.package-shared .package-page .pricing-section .pricing-wrapper:has(> .pricing-list:only-child) > .pricing-list { width: min(100%, 440px); max-width: 440px; }
+.package-shared .footer.edit-footer .lower-part-footer { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.package-shared .footer.edit-footer .brand-logo-footer { width: 220px; max-width: 220px; height: auto; }
+.package-shared .footer.edit-footer .paragraph-footer-brand { text-align: center; margin-inline: auto; }
+.package-shared .footer.edit-footer .social-wrapper { justify-content: center; }
+.package-shared .footer .footer-block .site-logo { width: 200px; height: auto; display: block; object-position: left center; }
+
+@media (min-width: 700px) and (max-width: 1199px) {
+  .package-shared .package-page .pricing-section .pricing-wrapper { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: stretch; align-items: stretch; gap: 24px; }
+  .package-shared .package-page .pricing-section .pricing-wrapper:has(> .pricing-list:only-child) { grid-template-columns: minmax(0, 440px); justify-content: center; }
+  .package-shared .package-page .pricing-section .pricing-list { width: 100%; max-width: none; height: auto; min-height: 0; }
+  .package-shared .package-page .pricing-section .pricing-list:last-child:nth-child(odd) { grid-column: 1 / -1; width: min(100%, 430px); justify-self: center; }
+}
+
+@media (max-width: 1199px) {
+  .package-shared .package-page .package-hero { height: auto; min-height: 0; padding-bottom: 48px; }
+  .package-shared .package-page .package-hero .form-hero { max-width: 100%; }
+  .package-shared .package-page .package-hero .form-hero.w-form { padding-top: 16px; padding-bottom: 20px; }
+  .package-shared .package-page .package-hero form[data-roque-form] .heading-form { margin-top: 6px; margin-bottom: 6px; }
+  .package-shared .package-page .package-hero form[data-roque-form] .label-field { margin-bottom: 3px; }
+  .package-shared .package-page .package-hero form[data-roque-form] .field-form-input,
+  .package-shared .package-page .package-hero form[data-roque-form] .field-form-message { margin-bottom: 4px; }
+  .package-shared .package-page .package-hero .field-form-input,
+  .package-shared .package-page .package-hero .field-form-message { box-sizing: border-box; width: 100%; min-height: 48px; border: 1px solid rgba(255,255,255,.26); border-radius: 10px; background: rgba(0,0,0,.24); color: #fff; }
+  .package-shared .package-page .package-hero .field-form-input::placeholder,
+  .package-shared .package-page .package-hero .field-form-message::placeholder { color: rgba(255,255,255,.6); }
+  .package-shared .package-page .package-hero .field-form-input:focus,
+  .package-shared .package-page .package-hero .field-form-message:focus { border-color: var(--primary); outline: 2px solid rgba(30,179,246,.35); outline-offset: 1px; }
+  .package-shared .package-page .package-hero .field-form-input { padding: 12px 16px; }
+  .package-shared .package-page .package-hero .field-form-message { min-height: 86px; padding: 12px 16px; }
+  .package-shared:has(.package-hero form:focus-within) .roque-whatsapp { opacity: .2; pointer-events: none; }
+  .package-shared .footer.edit-footer .paragraph-footer-brand { max-width: 900px; }
+  .package-shared .footer.edit-footer + .footer { margin-top: 42px; }
+}
+
+@media (max-width: 699px) {
+  .package-shared .package-page .package-hero { padding-top: 84px; padding-bottom: 40px; }
+  .package-shared .package-page .package-hero .form-hero { margin-bottom: 0; }
+  .package-shared .package-page .package-hero .field-form-input { min-height: 48px; }
+  .package-shared .package-page .gads-info-section,
+  .package-shared .package-page .info-section-2,
+  .package-shared .package-page .pricing-section { padding-top: 56px; padding-bottom: 56px; }
+  .package-shared .package-page .pricing-section .pricing-wrapper.package-pilot-viewport { display: block; overflow: hidden; width: 100%; height: auto; touch-action: pan-y; cursor: grab; margin-bottom: 0; }
+  .package-shared .package-page .pricing-section .pricing-wrapper.package-pilot-viewport.is-ready { transition: height 450ms ease; }
+  .package-shared .package-page .pricing-section .pricing-wrapper.package-pilot-viewport:active { cursor: grabbing; }
+  .package-shared .package-page .package-pilot-track { display: flex; align-items: flex-start; gap: 0; width: max-content; transform: translate3d(0,0,0); transition: transform 450ms ease; will-change: transform; }
+  .package-shared .package-page .package-pilot-track > .pricing-list { box-sizing: border-box; flex: 0 0 var(--package-slide-width); width: var(--package-slide-width); max-width: var(--package-slide-width); height: auto !important; min-height: 0 !important; align-self: flex-start !important; margin: 0; }
+  .package-shared .package-page .pricing-section .package-pilot-indicator { display: flex; flex-direction: column; align-items: center; gap: 4px; width: max-content; max-width: calc(100vw - 176px); margin: 24px auto 0; text-align: center; text-wrap: balance; font-size: 14px; line-height: 1.45; letter-spacing: .04em; }
+  .package-shared .package-page .package-pilot-indicator .current { color: var(--primary); font-weight: 700; }
+  .package-shared .package-page .package-pilot-indicator .counter { font-size: 18px; }
+  .package-shared .package-page .package-pilot-indicator .total { color: #9a9a9a; }
+  .package-shared .package-page .package-pilot-indicator .drag-hint { color: #c9c9c9; }
+  .package-shared .package-page .package-pilot-indicator .drag-icon { color: var(--primary); font-size: 16px; vertical-align: -1px; }
+  .package-shared .package-page .pricing-section .pricing-list .lower-part-pricing { margin-top: 22px; }
+  .package-shared .package-page .gads-info-section.package-pilot-text-only { padding-top: 56px; padding-bottom: 56px; }
+  .package-shared .footer.edit-footer .brand-logo-footer { width: 180px; max-width: 48vw; }
+  .package-shared .footer .footer-block .site-logo { width: 180px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .package-shared .package-page .package-pilot-track { transition-duration: 0ms; }
+  .package-shared .package-page .pricing-section .pricing-wrapper.package-pilot-viewport.is-ready { transition: none; }
+}

@@ -1,0 +1,66 @@
+/* Correções funcionais de contraste (WCAG AA), compartilhadas pelas 18 páginas.
+   Não altera a paleta geral nem a cor dos logotipos: cria uma variação mais
+   escura do azul oficial (mesmo matiz/saturação de #1eb3f6), usada somente
+   nos pontos em que o contraste medido ficou abaixo de 4,5:1. */
+:root {
+  --primary-acessivel: #0a73a4;
+}
+
+/* Botões azuis com texto BRANCO: branco sobre #1eb3f6 = 2,38:1; sobre a nova
+   cor = 5,25:1. Restrito aos botões cujo texto é branco (".cta-session-button"
+   sem ".reverse", formulários com "Agendar agora!" e "Solicitar diagnóstico").
+   Os botões com texto escuro (".reverse", e o "ENVIAR MENSAGEM" do formulário
+   de contato, que usa texto quase preto por regra própria) já tinham contraste
+   alto no azul original (7,8:1 e 8,6:1) e por isso são preservados aqui. */
+.cta-session-button:not(.phone-button):has(> .cta-button-text:not(.reverse)) {
+  background-color: var(--primary-acessivel);
+}
+
+.form-hero .submit-button {
+  background-color: var(--primary-acessivel) !important;
+}
+
+/* O formulário de contato (".contact-form", que também carrega ".form-hero")
+   usa texto quase preto por regra própria (8,6:1 no azul original) e por isso
+   fica de fora da regra acima. */
+.contact-form .submit-button {
+  background-color: var(--primary) !important;
+}
+
+/* Único botão com texto branco fixado via estilo inline (interação do
+   Webflow): "Agendar agora!" do formulário principal da Home. O outro botão
+   de mesma classe ("submit-button text-black") tem texto preto por regra de
+   CSS própria e já tem contraste alto (7,8:1) sobre o azul original, por
+   isso não é afetado por esta regra, restrita ao elemento específico abaixo. */
+[data-w-id="d822c048-f38f-3e75-7375-8410d9960541"] {
+  background-color: var(--primary-acessivel) !important;
+}
+
+/* Trechos em azul dentro de parágrafos e "eyebrows" sobre fundo quase branco
+   (".info-section-2", fundo #fafafb, usado em Pacotes, Serviços e Sobre):
+   2,28:1 antes, 4,82:1 depois. */
+.info-section-2 .text-blue {
+  color: var(--primary-acessivel);
+}
+
+/* Trechos em azul dentro de parágrafos sobre fundo #f6f2ed (seção
+   ".gads-info-section" de Pacotes/Serviços): 2,13:1 antes, 4,51:1 depois. */
+.gads-info-section .text-blue {
+  color: var(--primary-acessivel);
+}
+
+/* Estados de foco: o CSS base do site remove o contorno padrão do navegador
+   em vários controles (outline: 0 / outline-style: none) sem repor nenhum
+   indicador visível, deixando-os sem foco perceptível ao navegar pelo
+   teclado. Esta regra devolve um contorno acessível (>=3:1), sem alterar
+   tamanho, posição ou geometria de nenhum elemento. O menu e o rodapé já têm
+   estilo de foco próprio, mais específico, e continuam prevalecendo. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary-acessivel);
+  outline-offset: 2px;
+}

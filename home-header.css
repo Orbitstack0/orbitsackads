@@ -1,0 +1,83 @@
+/* Roque Ads (Home, mobile e tablet): degradê escuro integrado ao vídeo do hero,
+   para destacar a logo e o ícone do menu. Não captura cliques e não altera layout. */
+@media (max-width: 991px) {
+  .hero-landing-page .hero-video-bg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    height: 170px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, .86) 0,
+      rgba(0, 0, 0, .75) 40px,
+      rgba(0, 0, 0, .62) 80px,
+      rgba(0, 0, 0, .40) 110px,
+      rgba(0, 0, 0, .18) 140px,
+      rgba(0, 0, 0, .05) 158px,
+      rgba(0, 0, 0, 0) 170px
+    );
+  }
+}
+
+/* Tablet: o vídeo começa ~40px abaixo do topo; a logo fica ~44px dentro dele. */
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero-landing-page .hero-video-bg::before {
+    height: 132px;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, .86) 0,
+      rgba(0, 0, 0, .62) 44px,
+      rgba(0, 0, 0, .38) 76px,
+      rgba(0, 0, 0, .14) 104px,
+      rgba(0, 0, 0, .04) 122px,
+      rgba(0, 0, 0, 0) 132px
+    );
+  }
+}
+
+/* ================= Hero mais imponente (mobile e tablet) =================
+   ~12% mais alto, com o espaço extra distribuído em título, texto, formulário e
+   respiros. Seletores com "html" para prevalecer sobre home-mobile.css sem editá-lo. */
+@media (max-width: 991px) {
+  html .hero-landing-page .hero-text { line-height: 1.38; margin-top: 12px; }
+  html .hero-landing-page .form-mail-hero { margin-top: 26px; }
+  html .hero-landing-page .form-mail-hero .submit-button { min-height: 52px; font-size: 16px; }
+  html .hero-landing-page .form-mail-hero .text-form-mail { height: 46px; font-size: 16px; }
+}
+
+@media (max-width: 767px) {
+  html .hero-landing-page .hero-video-bg {
+    padding-top: clamp(46px, 7svh, 64px);
+    padding-bottom: clamp(60px, 9svh, 84px);
+  }
+  html .hero-landing-page .custom-h1-wrapper { margin-top: 24px; }
+  /* Escala calculada para caber em uma única linha, com margem lateral confortável,
+     mesmo na frase rotativa mais longa ("COMECE A APARECER."). */
+  html .hero-landing-page .h1-style-custom { font-size: clamp(32px, 8.4vw, 66px); }
+  html .hero-landing-page .hero-text { font-size: clamp(18.5px, 4.95vw, 24px); }
+  html .hero-landing-page .form-inner-div { width: min(100% - 24px, 460px); }
+}
+
+@media (max-width: 380px) {
+  html .hero-landing-page .form-mail-hero .submit-button { font-size: 14.5px; }
+  html .hero-landing-page .form-mail-hero .text-form-mail { font-size: 15px; }
+}
+
+/* Abaixo de 360px não há espaço para manter uma linha única com margens confortáveis
+   sem comprimir as letras; mantemos uma fonte maior e uma quebra equilibrada em duas linhas. */
+@media (max-width: 359px) {
+  html .hero-landing-page .h1-style-custom { font-size: 42px; text-wrap: balance; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  html .hero-landing-page .h1-style-custom { font-size: clamp(52px, 8.7vw, 96px); }
+  html .hero-landing-page .hero-text { font-size: 28px; }
+  html .hero-landing-page .form-mail-hero { margin-top: 30px; }
+  html .hero-landing-page .form-mail-hero .submit-button { min-height: 56px; font-size: 18px; }
+  html .hero-landing-page .form-mail-hero .text-form-mail { height: 50px; font-size: 18px; }
+  html .hero-landing-page .hero-wrapper { padding-bottom: clamp(24px, 3svh, 40px); }
+}

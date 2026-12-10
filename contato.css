@@ -1,0 +1,427 @@
+.contact-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 190px 0 40px;
+  overflow: hidden;
+}
+
+.contact-document .site-line-wrapper .line-infinity {
+  animation: contact-line-flow 14s linear infinite;
+  will-change: transform;
+}
+
+.contact-document .site-line-wrapper .line-infinity._2 {
+  animation-duration: 18s;
+  animation-delay: -7s;
+}
+
+.contact-document .site-line-wrapper .line-infinity._3 {
+  animation-duration: 22s;
+  animation-delay: -12s;
+}
+
+.contact-document .footer.edit-footer {
+  margin-top: 25px;
+}
+
+@keyframes contact-line-flow {
+  from { transform: translate3d(0, -110vh, 0); }
+  to { transform: translate3d(0, 110vh, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-document .site-line-wrapper .line-infinity {
+    animation: none;
+  }
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, .88fr);
+  gap: clamp(48px, 7vw, 110px);
+  align-items: start;
+}
+
+.contact-left,
+.contact-form-column {
+  min-width: 0;
+}
+
+.contact-heading {
+  margin: 0;
+  font-size: clamp(64px, 7.5vw, 112px);
+  line-height: .9;
+  letter-spacing: -.025em;
+}
+
+.contact-heading-line {
+  display: block;
+}
+
+.contact-heading-line + .contact-heading-line {
+  margin-top: 5px;
+}
+
+.contact-description {
+  max-width: 650px;
+  margin: 34px 0 0;
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.55;
+}
+
+.contact-details {
+  margin-top: 64px;
+}
+
+.contact-details h2 {
+  margin: 0 0 30px;
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+.contact-info-list {
+  gap: 22px;
+}
+
+.contact-info-item {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.contact-info-item img {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.contact-info-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-info-content a,
+.contact-info-content address {
+  color: var(--heading);
+  font-size: 21px;
+  line-height: 1.55;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-info-content address {
+  font-style: normal;
+}
+
+.contact-info-content a:hover,
+.contact-info-content a:focus-visible {
+  color: var(--primary);
+}
+
+.contact-info-label {
+  color: var(--primary);
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.contact-map-link {
+  display: inline-flex;
+  flex-direction: column;
+  margin-top: 26px;
+  text-decoration: none;
+}
+
+.contact-map-link .line-google {
+  transition: transform .35s ease;
+  transform-origin: left center;
+}
+
+.contact-map-link:hover .line-google,
+.contact-map-link:focus-visible .line-google {
+  transform: scaleX(.72);
+}
+
+.contact-socials {
+  justify-content: flex-start;
+  margin-top: 34px;
+  gap: 14px;
+}
+
+.contact-social-pending {
+  width: 50px;
+  height: 50px;
+  color: #fff;
+  opacity: .62;
+  cursor: not-allowed;
+}
+
+.contact-form-panel {
+  min-width: 0;
+  padding: 34px 40px 40px;
+  box-shadow: 0 24px 80px rgba(0, 101, 169, .12);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.contact-form .heading-form {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 2.8vw, 40px);
+}
+
+.form-info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-form .field-form-input,
+.contact-form .field-form-message {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #ffffff42;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .24);
+  color: #fff;
+  font: inherit;
+  transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+}
+
+.contact-form .field-form-input {
+  min-height: 54px;
+  padding: 14px 16px;
+}
+
+.contact-form .field-form-message {
+  min-height: 138px;
+  padding: 16px;
+  resize: vertical;
+}
+
+.contact-form .field-form-input::placeholder,
+.contact-form .field-form-message::placeholder {
+  color: #ffffff8a;
+}
+
+.contact-form .field-form-input:focus,
+.contact-form .field-form-message:focus {
+  outline: 0;
+  border-color: var(--primary);
+  background: rgba(0, 101, 169, .09);
+  box-shadow: 0 0 0 3px rgba(30, 179, 246, .12);
+}
+
+.contact-form .field-form-input:user-invalid,
+.contact-form .field-form-message:user-invalid {
+  border-color: #ff6b72;
+}
+
+.contact-form .submit-button {
+  min-height: 58px;
+  margin-top: 4px;
+  border: 0;
+  color: #050505;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .25s ease, background-color .25s ease, color .25s ease;
+}
+
+.contact-form .submit-button:hover,
+.contact-form .submit-button:focus-visible {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.contact-form-status {
+  display: none;
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--primary);
+  background: rgba(30, 179, 246, .09);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.contact-form-status.is-visible {
+  display: block;
+}
+
+.contact-form-status.is-error {
+  border-color: #ff6b72;
+  background: rgba(255, 107, 114, .09);
+}
+
+@media (max-width: 991px) {
+  .contact-page {
+    padding: 150px 0 35px;
+  }
+
+  .contact-document .footer.edit-footer {
+    margin-top: 20px;
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 70px;
+  }
+
+  .contact-form-column {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  .contact-form-panel {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-page {
+    padding: 125px 0 15px;
+  }
+
+  .contact-document .footer.edit-footer {
+    margin-top: 10px;
+  }
+
+  .contact-heading {
+    font-size: clamp(50px, 16vw, 76px);
+  }
+
+  .contact-description {
+    margin-top: 26px;
+  }
+
+  .contact-details {
+    margin-top: 48px;
+  }
+
+  .contact-form-panel {
+    padding: 28px 22px 30px;
+  }
+}
+
+@media (max-width: 479px) {
+  .contact-heading {
+    font-size: clamp(44px, 15vw, 62px);
+  }
+
+  .contact-info-content a,
+  .contact-info-content address {
+    font-size: 18px;
+  }
+
+  .contact-info-item img {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Ajustes locais de legibilidade da página de Contato. */
+.contact-document .footer .paragraph-footer-brand { max-width: min(900px, 100%); }
+.contact-document .roque-privacy-note { opacity: .9; }
+
+/* ---------- Finalização da página de Contato ---------- */
+/* Título da chamada final: um único H2, com a mesma aparência anterior. */
+.contact-cta-title { margin: 0; font: inherit; }
+.contact-cta-title .cta-close-heading {
+  display: block;
+  margin: 0;
+  font-family: Oswald, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Logo do rodapé (mesmo WebP da Home), mantendo o respiro que a imagem anterior tinha. */
+.contact-document footer .contact-footer-logo { height: auto; display: block; object-position: left center; margin-bottom: 17px; }
+@media (min-width: 992px) {
+  .contact-document footer .contact-footer-logo { margin: 19px 0 18px; }
+}
+
+/* Destino do botão "Agendar minha sessão": para o formulário não ficar sob o cabeçalho. */
+.contact-document .contact-form-column { position: relative; }
+.contact-form-anchor { position: absolute; top: -120px; left: 0; width: 1px; height: 1px; }
+
+/* Os atributos width/height reservam o espaço da logo; a altura continua proporcional. */
+.contact-document .navbar-main .site-logo { height: auto; }
+
+.contact-document main a:focus-visible,
+.contact-document .edit-footer a:focus-visible,
+.contact-document footer a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  /* Texto da chamada final distribuído em linhas equilibradas. */
+  .contact-document .paragraph-close-cta br { display: none; }
+  .contact-document .paragraph-close-cta { text-wrap: balance; }
+  /* Cerca de 30% menos espaço entre as redes sociais e o início do rodapé. */
+  .contact-document footer.footer { margin-top: 30px; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .contact-document footer.footer { margin-top: 39px; }
+}
+
+/* Telas estreitas: reduz proporcionalmente o hCaptcha (largura fixa de ~302px) para caber no painel. */
+@media (max-width: 374px) {
+  .contact-form .h-captcha { transform: scale(.94); transform-origin: center top; margin-bottom: -5px; }
+}
+@media (max-width: 359px) {
+  .contact-form .h-captcha { transform: scale(.87); margin-bottom: -10px; }
+}
+@media (max-width: 339px) {
+  .contact-form .h-captcha { transform: scale(.815); margin-bottom: -14px; }
+}
+
+/* Roque Ads Fase 3: Piloto de harmonizacao tipografica seletiva (escopo exclusivo .contact-document) */
+.contact-document .contact-details h2,
+.contact-document .contact-form .heading-form {
+  font-size: clamp(28px, 2.8vw, 38px);
+  line-height: 1.15;
+  letter-spacing: .01em;
+}
+
+.contact-document .contact-info-label {
+  font-family: var(--fonts--paragraph, 'Inter', sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .1em;
+}
+
+.contact-document .contact-info-content a,
+.contact-document .contact-info-content address {
+  font-family: var(--fonts--paragraph, 'Inter', sans-serif);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+
+.contact-document .contact-form .label-field {
+  font-family: var(--fonts--paragraph, 'Inter', sans-serif);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.contact-document .contact-form .field-form-input,
+.contact-document .contact-form .field-form-message {
+  font-family: var(--fonts--paragraph, 'Inter', sans-serif);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+}
+

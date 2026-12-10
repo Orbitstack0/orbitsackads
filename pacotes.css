@@ -1,0 +1,114 @@
+.package-page { overflow-x: clip; }
+.package-page .package-hero .left-right-wrapper { width: 100%; max-width: 1120px; margin-inline: auto; }
+.package-page .package-hero .left-side { min-width: 0; flex: 1 1 656px; }
+.package-page .package-hero .right-side { flex: 0 0 400px; width: 400px; max-width: 400px; }
+.package-page .package-hero .form-hero { box-sizing: border-box; }
+.package-page .package-hero .heading-form { font-size: clamp(16px, 1.6vw, 22px); line-height: 1.2; }
+.package-page .pricing-list .lower-part-pricing { margin-top: auto; }
+.package-page .pricing-list .price-wrapper { min-height: 72px; align-items: center; }
+.package-page .pricing-list .price-text.custom-investment { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.12; letter-spacing: -.02em; }
+.package-page .cta-session-button .icon-button[src*="magnifying-glass"] {
+  filter: brightness(0) invert(1) !important;
+  transition: filter .4s ease !important;
+}
+.package-page .cta-session-button:hover .icon-button[src*="magnifying-glass"] {
+  filter: brightness(0) invert(0) !important;
+}
+.package-page .cta-session-button:not(:hover) .icon-button[src*="magnifying-glass"] {
+  filter: brightness(0) invert(1) !important;
+}
+.package-page:not(.package-sites) .cta-close-wrapper .cta-session-button .icon-button {
+  filter: brightness(0) invert(1) !important;
+  transition: filter .4s ease !important;
+}
+.package-page:not(.package-sites) .cta-close-wrapper .cta-session-button:hover .icon-button {
+  filter: brightness(0) invert(0) !important;
+}
+.package-page:not(.package-sites) .cta-close-wrapper .cta-session-button:not(:hover) .icon-button {
+  filter: brightness(0) invert(1) !important;
+}
+@media (max-width: 991px) {
+  .package-page .package-hero .left-right-wrapper { max-width: none; }
+  .package-page .package-hero .left-side, .package-page .package-hero .right-side { flex: initial; max-width: none; width: 100%; }
+  .package-page .package-hero .heading-form { white-space: normal; }
+}
+@media (max-width: 767px) {
+  .package-page .pricing-list .price-wrapper { min-height: 56px; }
+  .package-page .pricing-list .price-text.custom-investment { font-size: 24px; }
+}
+@media (max-width: 479px) {
+  .package-page .package-hero .left-right-wrapper,
+  .package-page .package-hero .left-side,
+  .package-page .package-hero .right-side { width: 100%; min-width: 0; }
+  .package-page .package-hero .heading-wrapper { column-gap: 8px; }
+  .package-page .package-hero .header-text-wrapper { min-width: 0; }
+  .package-page.package-sites .package-hero .hero-heading { font-size: 42px; }
+  .package-page .content-package { min-width: 0; max-width: 100%; }
+}
+/* Hero dos Pacotes: mesmo recuo estrutural superior dos ServiÃ§os no desktop. */
+@media (min-width: 992px) {
+  .package-page:not(.service-page) .package-hero {
+    box-sizing: border-box;
+    height: auto;
+    min-height: calc(120vh + 130px);
+    padding-top: 130px;
+  }
+}
+
+/* Polimento isolado dos Pacotes: alinhamento do Hero e legibilidade. */
+@media (min-width: 1200px) {
+  .package-page:not(.service-page) .package-hero .left-right-wrapper { align-items: flex-start; }
+}
+.site-wrapper:has(> .package-page:not(.service-page)) .footer.edit-footer .paragraph-footer-brand { max-width: min(900px, 100%); }
+.package-page:not(.service-page) .roque-privacy-note { opacity: .9; }
+
+/* Permite que a coluna de perguntas do FAQ de Avaliações caiba no container. */
+.package-page.package-reviews .info-section-2 .left-right-wrapper > .right-side { min-width: 0; }
+/* Compactacao desktop dos formularios de Pacotes, preservando o topo aprovado. */
+@media (min-width: 1200px) {
+  .package-page:not(.service-page) .package-hero {
+    height: auto;
+    min-height: 0;
+    align-items: flex-start;
+    padding-top: max(130px, calc(60vh - 232px));
+    padding-bottom: 60px;
+  }
+  .package-page:not(.service-page) .package-hero .form-hero.w-form {
+    padding-top: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 0;
+  }
+  .package-page:not(.service-page) .package-hero form[data-roque-form] .heading-form { margin-top: 0; margin-bottom: 6px; }
+  .package-page:not(.service-page) .package-hero form[data-roque-form] .label-field { line-height: 20px; margin-bottom: 3px; }
+  .package-page:not(.service-page) .package-hero form[data-roque-form] .field-form-input { height: 40px; padding-top: 8px; padding-bottom: 8px; margin-bottom: 4px; }
+  .package-page:not(.service-page) .package-hero form[data-roque-form] .field-form-message { height: 48px; padding-top: 8px; padding-bottom: 8px; margin-bottom: 4px; }
+  .package-page:not(.service-page) .package-hero form[data-roque-form] .h-captcha { margin-bottom: 8px !important; }
+  .package-page:not(.service-page) .package-hero .roque-privacy-note { margin-top: 6px; }
+}
+/* Acabamento localizado dos Pacotes - 2026-12-04. */
+@media (min-width: 1200px) {
+  .package-page.package-seo .package-hero .hero-heading { font-size: 58px; }
+  .package-page.package-structure .package-hero .hero-heading { font-size: 56px; }
+}
+.package-page:has(.pricing-list.ads-height) .pricing-section .pricing-wrapper,
+.package-page.package-sites .pricing-section .pricing-wrapper { align-items: stretch; }
+.package-page:has(.pricing-list.ads-height) .pricing-section .pricing-list.ads-height,
+.package-page.package-sites .pricing-section .pricing-list { height: auto; min-height: 0; align-self: stretch; }
+.package-page.package-reviews .faq-tab-menu .dropdown-switch .dropdown-title { white-space: normal; min-width: 0; }
+.package-page.package-reviews .faq-tab-menu .dropdown-switch ._40px-rounded-border-icon { flex: 0 0 35px; }
+.package-page:has(.hero-diagnosis-cta) .package-hero .right-side { position: relative; }
+.package-page:has(.hero-diagnosis-cta) .hero-diagnosis-anchor { position: absolute; top: -160px; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.package-page .package-hero .hero-diagnosis-cta { transition: background-color .4s ease; }
+.package-page .package-hero .hero-diagnosis-cta .cta-button-text { transition: color .4s ease; }
+.package-page .package-hero .hero-diagnosis-cta:hover { background-color: #fff; }
+.package-page .package-hero .hero-diagnosis-cta:hover .cta-button-text { color: #000; }
+
+/* Tablet horizontal: usa a coluna única já aprovada nas larguras menores. */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .package-page:not(.service-page) .package-hero { min-height: 0; height: auto; padding-top: 190px; padding-bottom: 60px; }
+  .package-page:not(.service-page) .package-hero .left-right-wrapper { display: flex; flex-direction: column; align-items: stretch; gap: 32px; width: min(100% - 40px, 800px); max-width: 800px; margin-inline: auto; }
+  .package-page:not(.service-page) .package-hero .left-side,
+  .package-page:not(.service-page) .package-hero .right-side { flex: initial; width: 100%; max-width: 100%; min-width: 0; }
+  .package-page:not(.service-page) .package-hero .form-hero { width: 100%; max-width: 100%; }
+  .package-page:not(.service-page) .package-hero .content-package { max-width: 100%; height: auto; }
+}
