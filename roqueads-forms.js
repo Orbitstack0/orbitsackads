@@ -70,6 +70,24 @@
     }
   }
 
+  // Diagnóstico temporário: nunca registra payload, chave, token ou dados do visitante.
+  function safeDiagnosticMessage(value, form) {
+    var message = String(value || "");
+    if (form) {
+      new FormData(form).forEach(function (fieldValue) {
+        if (typeof fieldValue === "string" && fieldValue.trim().length >= 3) {
+          message = message.split(fieldValue.trim()).join("[dado oculto]");
+        }
+      });
+    }
+    return message
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email oculto]")
+      .replace(/\b(?:\+?\d[\d\s().-]{8,}\d)\b/g, "[telefone oculto]")
+      .replace(/\b[0-9a-f]{8}-[0-9a-f-]{27,}\b/gi, "[identificador oculto]")
+      .replace(/\b[A-Za-z0-9_-]{32,}\b/g, "[token oculto]")
+      .slice(0, 240);
+  }
+
   var WEBSITE_FIELDS = 'input[name="site"], input[name="Website"]';
   var WEBSITE_MESSAGE = "Informe um site válido, como empresa.com.br ou https://empresa.com.br.";
 
@@ -174,14 +192,28 @@
         signal: controller.signal
       });
       var result;
-      try { result = await response.json(); } catch (_) { throw new Error("invalid-response"); }
+      try { result = await response.json(); } catch (_) {
+        console.error("[Roque Ads/Web3Forms] Resposta não JSON", { status: response.status });
+        throw new Error("invalid-response");
+      }
       if (!response.ok || !result || result.success !== true) {
+        console.error("[Roque Ads/Web3Forms] Falha da API", {
+          status: response.status,
+          success: result && result.success === true,
+          message: safeDiagnosticMessage(result && (result.message || (result.body && result.body.message)), form)
+        });
         throw new Error(response.status === 429 ? "rate-limit" : "send-failed");
       }
       setStatus(form, "Mensagem enviada com sucesso. Em breve entraremos em contato.", false);
       form.dispatchEvent(new CustomEvent("roque:success"));
       form.reset();
     } catch (error) {
+      if (error.message !== "send-failed" && error.message !== "rate-limit" && error.message !== "invalid-response") {
+        console.error("[Roque Ads/Web3Forms] Erro de rede ou processamento", {
+          name: safeDiagnosticMessage(error.name, form),
+          message: safeDiagnosticMessage(error.message, form)
+        });
+      }
       var message = error.name === "AbortError" ? "O envio demorou mais que o esperado. Tente novamente." :
         error.message === "rate-limit" ? "Limite temporário de envios. Tente novamente mais tarde." :
         "Não foi possível enviar sua mensagem. Tente novamente.";
