@@ -53,9 +53,9 @@
 
   /* ---------- Painel: altura da tela com rolagem interna ---------- */
   .w-nav-menu[data-nav-menu-open] {
-    height: 100vh !important;
-    height: 100dvh !important;
-    max-height: 100dvh;
+    height: calc(100vh + 24px) !important;
+    height: calc(100lvh + 24px) !important;
+    max-height: none !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     overscroll-behavior: contain;
@@ -65,7 +65,7 @@
   }
 
   .w-nav-menu[data-nav-menu-open] .nav-menu-left-sidebar {
-    padding-bottom: 40px;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
   }
 
   .w-nav-menu.rq-swipe-out {
