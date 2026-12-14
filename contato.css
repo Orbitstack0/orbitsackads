@@ -425,3 +425,13 @@
   line-height: 1.45;
 }
 
+
+/* Desktop grande (>= 1500px): respiro sutil acima e abaixo do título do formulário */
+@media screen and (min-width: 1500px) {
+  .contact-document .contact-form-panel {
+    padding-top: 44px;
+  }
+  .contact-document .contact-form .heading-form {
+    margin-bottom: 12px;
+  }
+}
