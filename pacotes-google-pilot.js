@@ -65,7 +65,7 @@
     });
     indicator = document.createElement('div'); indicator.className = 'package-pilot-indicator';
     indicator.setAttribute('aria-live', 'polite');
-    indicator.innerHTML = `<span class="counter"><span class="current">01</span> <span class="total">/ ${pad(cards.length)}</span></span><span class="drag-hint"><span class="drag-icon" aria-hidden="true">↔</span> Arraste para comparar os pacotes</span>`;
+    indicator.innerHTML = `<span class="counter"><span class="current">01</span> <span class="total">/ ${pad(cards.length)}</span></span><span class="drag-hint" style="display:inline-flex;align-items:center;gap:6px"><span class="drag-icon" aria-hidden="true" style="display:inline-flex;align-items:center"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 10h14M6 7l-3 3 3 3m8-6 3 3-3 3"/></svg></span> Arraste para comparar os pacotes</span>`;
     root.after(indicator);
     root.addEventListener('pointerdown', onPointerDown); root.addEventListener('pointerup', onPointerUp);
     root.addEventListener('pointercancel', () => { active = false; });

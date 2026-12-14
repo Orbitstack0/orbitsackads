@@ -237,6 +237,10 @@
     techViewport.className = 'home-tech-viewport';
     techTrack.before(techViewport);
     techViewport.append(techTrack);
+    techTrack.querySelectorAll('img').forEach(img => {
+      img.loading = 'eager';
+      if (typeof img.decode === 'function') img.decode().catch(() => {});
+    });
     const stopTech = makeSlider(techViewport, techTrack, techCards, 2000, 'Tecnologias que usamos');
     destroy = () => {
       window.clearTimeout(revealTimer);
