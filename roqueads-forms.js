@@ -149,7 +149,7 @@
     var info = sourceInfo();
     var data = {};
     new FormData(form).forEach(function (value, key) {
-      if (typeof value === "string" && value.trim() && key !== "access_key" && key !== "subject" && key !== "from_name") {
+      if (typeof value === "string" && value.trim() && key !== "access_key" && key !== "subject" && key !== "from_name" && key !== "g-recaptcha-response") {
         data[key] = value.trim();
       }
     });
