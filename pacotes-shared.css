@@ -76,3 +76,74 @@
   .package-shared .package-page .package-pilot-track { transition-duration: 0ms; }
   .package-shared .package-page .pricing-section .pricing-wrapper.package-pilot-viewport.is-ready { transition: none; }
 }
+
+/* ================= Desktop grande (>= 1500px): espaçamento superior, dimensionamento e padrão escuro do formulário ================= */
+@media screen and (min-width: 1500px) {
+  .package-shared .package-page .package-hero {
+    min-height: 0;
+    height: auto;
+    align-items: flex-start;
+    padding-top: 132px;
+    padding-bottom: 72px;
+  }
+  .package-shared .package-page .package-hero .left-right-wrapper {
+    width: 100%;
+    max-width: min(1280px, 100%);
+    column-gap: 56px;
+    align-items: flex-start;
+  }
+  .package-shared .package-page .package-hero .right-side {
+    flex: 0 0 560px;
+    width: 560px;
+    max-width: 560px;
+  }
+  .package-shared .package-page .package-hero .form-hero {
+    width: 100%;
+    max-width: 560px;
+    padding: 36px 40px;
+    box-sizing: border-box;
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+  }
+  .package-shared .package-page .package-hero .label-field {
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .package-shared .package-page .package-hero .field-form-input,
+  .package-shared .package-page .package-hero .field-form-message {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.28);
+    color: #fff;
+    padding: 12px 16px;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .package-shared .package-page .package-hero .field-form-message {
+    min-height: 104px;
+  }
+  .package-shared .package-page .package-hero .field-form-input::placeholder,
+  .package-shared .package-page .package-hero .field-form-message::placeholder {
+    color: rgba(255, 255, 255, 0.68);
+  }
+  .package-shared .package-page .package-hero .field-form-input:focus,
+  .package-shared .package-page .package-hero .field-form-message:focus {
+    border-color: var(--primary);
+    outline: 2px solid rgba(30, 179, 246, 0.35);
+    outline-offset: 1px;
+  }
+  .package-shared .package-page .package-hero form[data-roque-form] [type="submit"] {
+    width: 100%;
+    min-height: 50px;
+    font-size: 16px;
+  }
+  .package-shared .package-page .package-hero .h-captcha {
+    max-width: 100%;
+    overflow: hidden;
+  }
+}

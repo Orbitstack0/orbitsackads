@@ -275,3 +275,51 @@ html:has(.service-google-pilot) { scroll-behavior: smooth; }
   .service-google-pilot .package-hero .rating-wrapper .text-block { white-space: nowrap; }
   .service-google-pilot .package-hero .rating-wrapper ._5-star-img { flex-shrink: 0; }
 }
+
+/* ================= Desktop grande (>= 1500px): espaçamento superior e dimensionamento do formulário ================= */
+@media screen and (min-width: 1500px) {
+  .service-google-pilot .package-page .package-hero {
+    min-height: 0;
+    height: auto;
+    align-items: flex-start;
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+  .service-google-pilot .package-page .package-hero .left-right-wrapper {
+    width: 100%;
+    max-width: min(1280px, 100%);
+    column-gap: 56px;
+    align-items: flex-start;
+  }
+  .service-google-pilot .package-page .package-hero .right-side {
+    flex: 0 0 560px;
+    width: 560px;
+    max-width: 560px;
+  }
+  .service-google-pilot .package-page .package-hero .form-hero {
+    width: 100%;
+    max-width: 560px;
+    padding: 36px 40px;
+    box-sizing: border-box;
+  }
+  .service-google-pilot .package-page .package-hero .label-field {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .service-google-pilot .package-page .package-hero .field-form-input,
+  .service-google-pilot .package-page .package-hero .field-form-message {
+    min-height: 50px;
+    padding: 12px 16px;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .service-google-pilot .package-page .package-hero .field-form-message {
+    min-height: 104px;
+  }
+  .service-google-pilot .package-page .package-hero form[data-roque-form] [type="submit"] {
+    width: 100%;
+    min-height: 50px;
+    font-size: 16px;
+  }
+}
