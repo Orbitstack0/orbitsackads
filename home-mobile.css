@@ -88,9 +88,9 @@
 @media (max-width: 767px) {
   .navbar-rounded .navbar-main { border-radius: 999px; }
   .hero-landing-page .hero-video-bg {
-    min-height: 83vh;
-    min-height: 83svh;
-    padding-block: 48px 72px;
+    min-height: 91vh;
+    min-height: 91svh;
+    padding-block: 48px 78px;
   }
   .hero-landing-page .hero-wrapper { margin-top: 88px; }
   .hero-landing-page .custom-h1-wrapper { margin-top: 20px; }
@@ -126,7 +126,7 @@
     margin-inline: auto;
   }
   .lead-captuer-section .custom-h1-wrapper .h1-style-custom.text-blue.dir-h1-custom.glowing-blue {
-    font-size: clamp(32px, 10.2vw, 52px);
+    font-size: clamp(38px, 12.5vw, 56px);
     line-height: 1.04;
     white-space: nowrap;
     max-width: 100%;
